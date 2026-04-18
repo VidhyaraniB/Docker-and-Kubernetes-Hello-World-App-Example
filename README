@@ -1,0 +1,36 @@
+---Docker and Kubernetes Hello World App Example----
+
+Steps to Docker & Kubernetes deploy :-
+☸️ Docker Steps
+- Build JAR → mvn clean install
+- Add Dockerfile → base image + copy JAR + run java -jar
+- Build Image → docker build -t myapp .
+- Run Container → docker run -p 8080:8080 myapp
+
+☸️ Kubernetes Steps
+- Push Image → docker push <username>/myapp:1.0.0
+- Ad deployment.yaml → Deployment + Service (NodePort/LoadBalancer)
+- Apply Config → kubectl apply -f deployment.yaml
+- Verify → kubectl get pods, kubectl get svc
+- Access Service → curl http://<node-ip>:<nodePort>/hello
+
+☸️ Commands:-
+#Build and run the docker image
+  Goto Windows Powershell-Run below Commands
+	cd downloads
+	cd Docker-and-Kubernetes-Hello-World-App-Example
+	docker build -t helloworld-dockerkubernetes-demo .
+	docker images
+--how to run docker image into docker container
+ 	docker run -p 8080:8080 helloworld-dockerkubernetes-demo
+
+ #Push Images To Registry/DockerHub	
+	docker tag helloworld-dockerkubernetes-demo vidhyaranib/docker-and-kubernetes-hello-world-app-example:0.0.1-snapshot
+	docker push vidhyaranib/docker-and-kubernetes-hello-world-app-example:0.0.1-snapshot
+
+#Kubernetes Deployment
+	kubectl apply -f "Docker-and-Kubernetes-Hello-World-App-Example/deployment.yaml"    -->apply the deployment file
+	kubectl get pods  -->verify deployments and pods
+	kubectl get svc  --> - You’ll see helloworld-app-service with NodePort (e.g., 30080).
+	then access via - curl http://localhost:8080/hello
+

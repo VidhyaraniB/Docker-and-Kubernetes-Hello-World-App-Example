@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloworld-app
+  labels:
+    app: helloworld-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: helloworld-app
+  template:
+    metadata:
+      labels:
+        app: helloworld-app
+    spec:
+      containers:
+      - name: helloworld-app
+        image: vidhyaranib/docker-and-kubernetes-hello-world-app-example:0.0.1-snapshot
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helloworld-app-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: helloworld-app
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
